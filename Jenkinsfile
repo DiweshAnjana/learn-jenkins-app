@@ -17,12 +17,14 @@ pipeline {
             }
             steps {
                 sh '''
+                    echo "small change"
                     ls -la
                     node --version
                     npm --version
                     npm ci
                     npm run build
                     ls -la
+                    
                 '''
             }
         }
@@ -85,7 +87,7 @@ pipeline {
             }
             steps {
                 sh '''
-                    npm install netlify-cli@20.1.1
+                    npm install netlify-cli@20.1.1 
                     node_modules/.bin/netlify --version
                     echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
                     node_modules/.bin/netlify status
