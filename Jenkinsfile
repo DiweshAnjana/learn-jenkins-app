@@ -106,14 +106,12 @@ pipeline {
                 }
 
                 environment {
-
                 CI_ENVIRONMENT_URL = 'https://heartfelt-yeot-098663.netlify.app'
                 }
 
 
                 steps {
                     sh '''
-                        
                         npx playwright test  --reporter=html
                     '''
                 }
