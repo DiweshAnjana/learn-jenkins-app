@@ -4,6 +4,7 @@ pipeline {
     environment {
         NETLIFY_SITE_ID = '95e7a087-9188-484e-b10c-4746bfe463a4'
         NETLIFY_AUTH_TOKEN = credentials('netlify-token')
+       
     }
 
     stages {
@@ -71,7 +72,7 @@ pipeline {
 
                     post {
                         always {
-                            publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, keepAll: false, reportDir: 'playwright-report', reportFiles: 'index.html', reportName: 'Playwright HTML Report', reportTitles: '', useWrapperFileDirectly: true])
+                            publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, keepAll: false, reportDir: 'playwright-report', reportFiles: 'index.html', reportName: 'Playwright Local', reportTitles: '', useWrapperFileDirectly: true])
                         }
                     }
                 }
@@ -95,5 +96,34 @@ pipeline {
                 '''
             }
         }
+
+    stage('prod E2E') {
+                agent {
+                    docker {
+                        image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                        reuseNode true
+                    }
+                }
+
+                environment {
+
+                CI_ENVIRONMENT_URL = 'https://heartfelt-yeot-098663.netlify.app'
+                }
+
+
+                steps {
+                    sh '''
+                        
+                        npx playwright test  --reporter=html
+                    '''
+                }
+
+                post {
+                    always {
+                        publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, keepAll: false, reportDir: 'playwright-report', reportFiles: 'index.html', reportName: 'Playwright E2E', reportTitles: '', useWrapperFileDirectly: true])
+                    }
+                }
+            }
+
     }
 }
